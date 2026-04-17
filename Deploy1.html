@@ -1,0 +1,156 @@
+{% extends 'users/base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        background: url('https://png.pngtree.com/thumb_back/fh260/back_our/20190620/ourmid/pngtree-tmall-e-commerce-taobao-99-star-star-power-saver-general-category-image_164248.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    /* ✅ PhishGuard Header */
+    .header-box {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+    }
+    .header-box h1 {
+        color: #ffffff;
+        font-size: 32px;
+        font-weight: bold;
+        margin: 0;
+    }
+    .header-box p {
+        color: #f0f0f0;
+        font-size: 20px;
+        margin: 5px 0;
+    }
+
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+        font-size: 2.5rem;
+        margin-top: 20px;
+    }
+    
+    main {
+        background: #fadddd;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 90%;
+        max-width: 600px;
+        margin: 20px auto;
+        text-align: center;
+    }
+    
+    h3 {
+        color: #3498db;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+    
+    form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    input[type="text"] {
+        width: 100%;
+        max-width: 500px;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 16px;
+    }
+    
+    button {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: background-color 0.3s, transform 0.2s;
+        margin: 5px;
+    }
+    
+    button:hover {
+        background-color: #2980b9;
+        transform: scale(1.05);
+    }
+    
+    .return-button {
+        background-color: #e74c3c;
+    }
+    
+    .return-button:hover {
+        background-color: #c0392b;
+        transform: scale(1.05);
+    }
+    
+    h4 {
+        color: #27ae60;
+        font-size: 1.25rem;
+        margin-top: 10px;
+    }
+    
+    ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    ul li {
+        font-size: 16px;
+        color: #555;
+        margin-bottom: 10px;
+    }
+</style>
+<body>
+
+    <!-- ✅ PhishGuard Header -->
+    <div class="header-box">
+        <h1>🔐 PhishGuard</h1>
+        <p>"Detect before you click, protect before you regret."</p>
+    </div>
+
+	<br><br><br><br><br><br>
+	<main ng-app="TaskList" ng-controller="taskController" style="margin-top: 100px;">
+		<center><h3>ENTER YOUR  TEXT HERE...</h3></center>
+		<form method="post">
+			{% csrf_token %}
+			<div>
+                <textarea name="message" style="width: 450px; height: 150px;"></textarea>
+				<center><button ng-disabled="form.$invalid">SUBMIT</button></center>
+                <center><button class="return-button" onclick="window.location.href='/'">BACK</button></center>
+			</div>
+		</form>
+		<ul>
+			<div>
+				<h4 style="color: rgb(39, 160, 100);"> {{ prediction_text }}</h4>
+			  </div>
+		</ul>
+</body>
+
+</html>
+{% endblock content %}

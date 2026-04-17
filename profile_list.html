@@ -1,0 +1,120 @@
+{% extends "users/base.html" %}
+{% block title %}Profile List{% endblock title %}
+{% block content %}
+    <style>
+        body {
+            background: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrA0zBLB0B1GdQWLgScOXa5gs2IHOFuvwAefZQvE7pLQj0eMyHZ4G0o5E_JWqX6vln3w4&usqp=CAU) no-repeat center center fixed;
+            background-size: cover;
+            color: #f8f9fa;
+            font-family: 'Open Sans', Arial, sans-serif;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1000px;
+            margin: auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            perspective: 1500px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .table thead th {
+            background-color: #6c757d;
+            color: #ffffff;
+            text-transform: uppercase;
+            font-weight: bold;
+            padding: 15px;
+            border-bottom: 3px solid #007bff;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease-in-out;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f1f1;
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .table td {
+            padding: 20px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #dddddd;
+            color: black;
+        }
+
+        .avatar-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar-img:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .text-center {
+            text-align: center;
+            font-size: 1.2em;
+            color: #007bff;
+        }
+
+        h2 {
+            font-weight: bold;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #007bff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+    </style>
+    <div class="container">
+        <h2>Profile List</h2>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Avatar</th>
+                        <th>Bio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profile in profiles %}
+                        <tr>
+                            <td>{{ profile.user.username }}</td>
+                            <td>{{ profile.user.email }}</td>
+                            <td><img src="{{ profile.avatar.url }}" alt="Avatar" class="avatar-img"/></td>
+                            <td>{{ profile.bio }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center">No profiles found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock content %}

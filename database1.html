@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent YouTube Predictions Database</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            background-color: #93c0ec;
+            margin: 0;
+            padding: 0;
+        }
+        .header-box {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .header-box h1 {
+            color: white;
+            font-weight: bold;
+            font-size: 32px;
+        }
+        .header-box p {
+            color: #e0e0e0;
+            font-size: 20px;
+        }
+
+        h1 {
+            color: #343a40;
+            margin: 20px 0;
+        }
+        .container {
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 1200px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        th {
+            background-color: #f7dbb2;
+            color: #ffffff;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: #007bff;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+     <!-- ✅ PhishGuard Header -->
+    <div class="header-box">
+        <h1>🔐 PhishGuard</h1>
+        <p>"Tracking threats, storing insights, and improving security.""</p>
+    </div>
+
+    <div class="container">
+        <center><h1 style="color: whitesmoke;">News_category Predictions Database</h1></center>
+        <a href="{% url 'Deploy' %}" class="back-link">Back to Predict Page</a>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>news_article</th>
+                    <th>news_category</th>
+                </tr>
+            </thead>
+            <tbody id="predictions-table-body">
+                {% for prediction in recent_predictions %}
+                    <tr>
+                        <td>{{ prediction.input_text }}</td>
+                        <td>{{ prediction.output_label }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">No predictions available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Optional JavaScript -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // JavaScript to handle real-time updates if needed
+        // For example, you could use AJAX to fetch new predictions and update the table without reloading the page
+    </script>
+</body>
+</html>

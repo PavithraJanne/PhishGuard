@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>phishGuard - Registration</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600' rel='stylesheet' type='text/css'>
+    <link href="//netdna.bootstrapcdn.com/font-awesome/3.1.1/css/font-awesome.css" rel="stylesheet">
+    <style>
+        body {
+            background: url(https://images.squarespace-cdn.com/content/v1/5aa96c579772aea9adaa2ef7/219964b7-fb57-47df-be6a-d923c0df4d48/SLAMMethod_323.png);
+            
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Open Sans', Arial, sans-serif;
+        }
+        .header-box {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.header-box h1 {
+    color: orchid;
+    font-size: 32px;
+    font-weight: bold;
+}
+.header-box p {
+    color:white ;
+    font-size: 20px;
+}
+
+        .testbox {
+            margin: 50px auto;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        input[type=text], input[type=password], input[type=email] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #5cb85c;
+            box-shadow: 0 0 8px rgba(92, 184, 92, 0.6);
+        }
+
+        .alert-danger {
+            margin-bottom: 20px;
+        }
+
+        /* Custom client-side notification styling */
+        .client-notification {
+            margin-bottom: 20px;
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .client-notification .close-notify {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            color: #721c24;
+            cursor: pointer;
+            width: auto;
+            padding: 0 5px;
+            margin: 0;
+            text-transform: none;
+            background-color: transparent;
+            box-shadow: none;
+        }
+        
+        .client-notification .close-notify:hover {
+            background-color: transparent;
+            color: #491217;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #71bddb;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .testbox {
+                width: 90%;
+            }
+        }
+        
+        /* Additional style for field highlight */
+        .is-invalid-custom {
+            border-color: #dc3545 !important;
+            background-color: #fff0f0;
+        }
+        
+        .field-feedback {
+            margin-top: -15px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #dc3545;
+            padding-left: 5px;
+        }
+        
+        .field-success {
+            color: #28a745;
+        }
+        
+        .valid-feedback-custom {
+            color: #28a745;
+            font-size: 12px;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            padding-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-box">
+    <h1>🔐 PhishGuard</h1>
+    <p>"Detect before you click, protect before you regret."</p>
+</div>
+    <div class="container">
+        <div class="testbox">
+            <h1 style="color: rgb(143, 78, 143);">Registration</h1>
+            <form method="POST" id="registrationForm">
+                {% csrf_token %}
+                {% if form.errors %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <div id="form_errors">
+                            {% for key, value in form.errors.items %}
+                                <strong>{{ value }}</strong><br>
+                            {% endfor %}
+                        </div>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endif %}
+                
+                <!-- Custom notification area for real-time validations -->
+                <div id="clientNotificationArea"></div>
+
+                <label for="first_name" style="color: rgb(143, 78, 143);">First Name</label>
+                {{ form.first_name }}
+                <div id="firstNameError" class="field-feedback"></div>
+
+                <label for="last_name" style="color: rgb(143, 78, 143);">Last Name</label>
+                {{ form.last_name }}
+                <div id="lastNameError" class="field-feedback"></div>
+
+                <label for="email" style="color: rgb(143, 78, 143);">Email</label>
+                {{ form.email }}
+                <div id="emailError" class="field-feedback"></div>
+
+                <label for="username" style="color: rgb(143, 78, 143);">Username</label>
+                {{ form.username }}
+                <div id="usernameError" class="field-feedback"></div>
+
+                <label for="password1" style="color: rgb(143, 78, 143);">Password</label>
+                {{ form.password1 }}
+                <div id="password1Error" class="field-feedback"></div>
+
+                <label for="password2" style="color: rgb(143, 78, 143);">Confirm Password</label>
+                {{ form.password2 }}
+                <div id="password2Error" class="field-feedback"></div>
+
+                <button type="submit" style="background-color: #71bddb;">Register</button>
+            </form>
+
+            <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        (function() {
+            // Get form elements
+            const form = document.getElementById('registrationForm');
+            const firstNameInput = document.querySelector('input[name="first_name"]');
+            const lastNameInput = document.querySelector('input[name="last_name"]');
+            const emailInput = document.querySelector('input[name="email"]');
+            const usernameInput = document.querySelector('input[name="username"]');
+            const password1Input = document.querySelector('input[name="password1"]');
+            const password2Input = document.querySelector('input[name="password2"]');
+            
+            // Create notification area reference
+            const notificationArea = document.getElementById('clientNotificationArea');
+            
+            // Track active notifications to avoid duplicates
+            let activeNotification = null;
+            
+            // Helper function to show a dismissible notification (replaces existing)
+            function showNotification(message, type = 'danger') {
+                // Remove existing notification if any
+                if (activeNotification && activeNotification.parentNode) {
+                    activeNotification.remove();
+                }
+                
+                // Create notification div
+                const notificationDiv = document.createElement('div');
+                notificationDiv.className = `client-notification alert-${type}`;
+                notificationDiv.style.backgroundColor = '#f8d7da';
+                notificationDiv.style.borderColor = '#f5c6cb';
+                notificationDiv.style.color = '#721c24';
+                
+                const messageSpan = document.createElement('span');
+                messageSpan.innerHTML = `<strong>⚠️ ${message}</strong>`;
+                
+                const closeBtn = document.createElement('button');
+                closeBtn.innerHTML = '&times;';
+                closeBtn.className = 'close-notify';
+                closeBtn.setAttribute('aria-label', 'Close');
+                closeBtn.style.float = 'right';
+                closeBtn.style.background = 'transparent';
+                closeBtn.style.border = 'none';
+                closeBtn.style.fontSize = '1.5rem';
+                closeBtn.style.fontWeight = 'bold';
+                closeBtn.style.cursor = 'pointer';
+                closeBtn.style.color = '#721c24';
+                closeBtn.style.marginTop = '-5px';
+                
+                closeBtn.onclick = function() {
+                    notificationDiv.remove();
+                    activeNotification = null;
+                };
+                
+                notificationDiv.appendChild(messageSpan);
+                notificationDiv.appendChild(closeBtn);
+                
+                notificationArea.appendChild(notificationDiv);
+                activeNotification = notificationDiv;
+                
+                // Auto remove after 4 seconds
+                setTimeout(() => {
+                    if (notificationDiv.parentNode) {
+                        notificationDiv.remove();
+                        if (activeNotification === notificationDiv) {
+                            activeNotification = null;
+                        }
+                    }
+                }, 4000);
+            }
+            
+            // Helper function to clear field-specific errors
+            function clearFieldError(errorElementId) {
+                const errorDiv = document.getElementById(errorElementId);
+                if (errorDiv) {
+                    errorDiv.innerHTML = '';
+                }
+                // Remove highlight from corresponding input
+                let inputField = null;
+                if (errorElementId === 'firstNameError') inputField = firstNameInput;
+                else if (errorElementId === 'lastNameError') inputField = lastNameInput;
+                else if (errorElementId === 'emailError') inputField = emailInput;
+                else if (errorElementId === 'usernameError') inputField = usernameInput;
+                else if (errorElementId === 'password1Error') inputField = password1Input;
+                else if (errorElementId === 'password2Error') inputField = password2Input;
+                
+                if (inputField) {
+                    inputField.classList.remove('is-invalid-custom');
+                }
+            }
+            
+            function clearAllFieldErrors() {
+                const errorIds = ['firstNameError', 'lastNameError', 'emailError', 'usernameError', 'password1Error', 'password2Error'];
+                errorIds.forEach(id => clearFieldError(id));
+            }
+            
+            // Helper to show field-specific error under a specific field
+            function showFieldError(errorElementId, message) {
+                const errorDiv = document.getElementById(errorElementId);
+                if (errorDiv) {
+                    errorDiv.innerHTML = `<span style="color: #dc3545;">⚠️ ${message}</span>`;
+                }
+                // Highlight corresponding input
+                let inputField = null;
+                if (errorElementId === 'firstNameError') inputField = firstNameInput;
+                else if (errorElementId === 'lastNameError') inputField = lastNameInput;
+                else if (errorElementId === 'emailError') inputField = emailInput;
+                else if (errorElementId === 'usernameError') inputField = usernameInput;
+                else if (errorElementId === 'password1Error') inputField = password1Input;
+                else if (errorElementId === 'password2Error') inputField = password2Input;
+                
+                if (inputField) {
+                    inputField.classList.add('is-invalid-custom');
+                }
+            }
+            
+            // Real-time validation for First Name and Last Name comparison
+            function validateFirstAndLastName() {
+                const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+                const lastName = lastNameInput ? lastNameInput.value.trim() : '';
+                
+                // Clear previous errors for these fields
+                clearFieldError('firstNameError');
+                clearFieldError('lastNameError');
+                
+                if (firstName && lastName && firstName.toLowerCase() === lastName.toLowerCase()) {
+                    const msg = "First name and last name cannot be the same";
+                    showFieldError('firstNameError', msg);
+                    showFieldError('lastNameError', msg);
+                    showNotification(msg);
+                    return false;
+                }
+                return true;
+            }
+            
+            // Real-time validation for Email (checks for @ symbol)
+            function validateEmail() {
+                const email = emailInput ? emailInput.value.trim() : '';
+                
+                clearFieldError('emailError');
+                
+                if (email === '') {
+                    // Don't show notification for empty, only show when user has typed something
+                    return true;
+                }
+                
+                if (!email.includes('@')) {
+                    const msg = "Email must contain '@' symbol";
+                    showFieldError('emailError', msg);
+                    showNotification(msg);
+                    return false;
+                }
+                return true;
+            }
+            
+            // Optional: Validate password match in real-time
+            function validatePasswordMatch() {
+                const password1 = password1Input ? password1Input.value : '';
+                const password2 = password2Input ? password2Input.value : '';
+                
+                clearFieldError('password2Error');
+                
+                if (password2 === '') {
+                    return true;
+                }
+                
+                if (password1 !== password2) {
+                    const msg = "Passwords do not match";
+                    showFieldError('password2Error', msg);
+                    showNotification(msg);
+                    return false;
+                }
+                return true;
+            }
+            
+            // Validate required fields on blur
+            function validateRequiredField(input, fieldName, errorElementId) {
+                const value = input ? input.value.trim() : '';
+                clearFieldError(errorElementId);
+                
+                if (value === '') {
+                    const msg = `${fieldName} is required`;
+                    showFieldError(errorElementId, msg);
+                    showNotification(msg);
+                    return false;
+                }
+                return true;
+            }
+            
+            // Set up real-time event listeners
+            function setupRealTimeValidation() {
+                // First Name and Last Name: validate whenever either field changes
+                if (firstNameInput) {
+                    firstNameInput.addEventListener('input', function() {
+                        validateFirstAndLastName();
+                        // Also validate required for first name
+                        if (this.value.trim() === '') {
+                            const msg = "First name is required";
+                            showFieldError('firstNameError', msg);
+                            showNotification(msg);
+                        }
+                    });
+                    
+                    firstNameInput.addEventListener('blur', function() {
+                        validateRequiredField(firstNameInput, 'First name', 'firstNameError');
+                    });
+                }
+                
+                if (lastNameInput) {
+                    lastNameInput.addEventListener('input', function() {
+                        validateFirstAndLastName();
+                        if (this.value.trim() === '') {
+                            const msg = "Last name is required";
+                            showFieldError('lastNameError', msg);
+                            showNotification(msg);
+                        }
+                    });
+                    
+                    lastNameInput.addEventListener('blur', function() {
+                        validateRequiredField(lastNameInput, 'Last name', 'lastNameError');
+                    });
+                }
+                
+                // Email: real-time validation for @ symbol as user types
+                if (emailInput) {
+                    emailInput.addEventListener('input', function() {
+                        const email = this.value.trim();
+                        clearFieldError('emailError');
+                        
+                        if (email === '') {
+                            return;
+                        }
+                        
+                        if (!email.includes('@')) {
+                            const msg = "Email must contain '@' symbol";
+                            showFieldError('emailError', msg);
+                            showNotification(msg);
+                        } else if (email.length > 0 && email.includes('@')) {
+                            // Clear error if @ is added
+                            clearFieldError('emailError');
+                            // Remove notification only if it's the email notification
+                            if (activeNotification && activeNotification.innerText.includes('@')) {
+                                if (activeNotification.parentNode) {
+                                    activeNotification.remove();
+                                    activeNotification = null;
+                                }
+                            }
+                        }
+                    });
+                    
+                    emailInput.addEventListener('blur', function() {
+                        const email = this.value.trim();
+                        clearFieldError('emailError');
+                        
+                        if (email === '') {
+                            const msg = "Email address is required";
+                            showFieldError('emailError', msg);
+                            showNotification(msg);
+                        } else if (!email.includes('@')) {
+                            const msg = "Email must contain '@' symbol";
+                            showFieldError('emailError', msg);
+                            showNotification(msg);
+                        }
+                    });
+                }
+                
+                // Username validation on blur
+                if (usernameInput) {
+                    usernameInput.addEventListener('blur', function() {
+                        validateRequiredField(usernameInput, 'Username', 'usernameError');
+                    });
+                    
+                    usernameInput.addEventListener('input', function() {
+                        clearFieldError('usernameError');
+                        if (this.value.trim() === '') {
+                            const msg = "Username is required";
+                            showFieldError('usernameError', msg);
+                            showNotification(msg);
+                        }
+                    });
+                }
+                
+                // Password match real-time validation
+                if (password2Input) {
+                    password2Input.addEventListener('input', function() {
+                        validatePasswordMatch();
+                    });
+                    
+                    password2Input.addEventListener('blur', function() {
+                        validatePasswordMatch();
+                    });
+                }
+                
+                if (password1Input) {
+                    password1Input.addEventListener('blur', function() {
+                        if (this.value.trim() === '') {
+                            const msg = "Password is required";
+                            showFieldError('password1Error', msg);
+                            showNotification(msg);
+                        } else if (password2Input && password2Input.value) {
+                            validatePasswordMatch();
+                        }
+                    });
+                    
+                    password1Input.addEventListener('input', function() {
+                        clearFieldError('password1Error');
+                        if (this.value.trim() === '') {
+                            const msg = "Password is required";
+                            showFieldError('password1Error', msg);
+                            showNotification(msg);
+                        }
+                    });
+                }
+            }
+            
+            // Form submission validation (prevents submission if any errors exist)
+            function validateFormBeforeSubmit() {
+                clearAllFieldErrors();
+                
+                let isValid = true;
+                let errorMessages = [];
+                
+                // Get values
+                const firstName = firstNameInput ? firstNameInput.value.trim() : '';
+                const lastName = lastNameInput ? lastNameInput.value.trim() : '';
+                const email = emailInput ? emailInput.value.trim() : '';
+                const username = usernameInput ? usernameInput.value.trim() : '';
+                const password1 = password1Input ? password1Input.value : '';
+                const password2 = password2Input ? password2Input.value : '';
+                
+                // Validate first name
+                if (!firstName) {
+                    isValid = false;
+                    showFieldError('firstNameError', 'First name is required');
+                    errorMessages.push('First name is required');
+                }
+                
+                // Validate last name
+                if (!lastName) {
+                    isValid = false;
+                    showFieldError('lastNameError', 'Last name is required');
+                    errorMessages.push('Last name is required');
+                }
+                
+                // Validate first and last name not same
+                if (firstName && lastName && firstName.toLowerCase() === lastName.toLowerCase()) {
+                    isValid = false;
+                    const msg = 'First name and last name cannot be the same';
+                    showFieldError('firstNameError', msg);
+                    showFieldError('lastNameError', msg);
+                    errorMessages.push(msg);
+                }
+                
+                // Validate email
+                if (!email) {
+                    isValid = false;
+                    showFieldError('emailError', 'Email address is required');
+                    errorMessages.push('Email address is required');
+                } else if (!email.includes('@')) {
+                    isValid = false;
+                    showFieldError('emailError', 'Email must contain "@" symbol');
+                    errorMessages.push('Email must contain "@" symbol');
+                }
+                
+                // Validate username
+                if (!username) {
+                    isValid = false;
+                    showFieldError('usernameError', 'Username is required');
+                    errorMessages.push('Username is required');
+                }
+                
+                // Validate password
+                if (!password1) {
+                    isValid = false;
+                    showFieldError('password1Error', 'Password is required');
+                    errorMessages.push('Password is required');
+                }
+                
+                // Validate password match
+                if (password1 !== password2) {
+                    isValid = false;
+                    showFieldError('password2Error', 'Passwords do not match');
+                    errorMessages.push('Passwords do not match');
+                }
+                
+                // Show single notification with all errors
+                if (errorMessages.length > 0) {
+                    showNotification(errorMessages.join(' | '));
+                }
+                
+                return isValid;
+            }
+            
+            // Attach form submit handler
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    const isValid = validateFormBeforeSubmit();
+                    if (!isValid) {
+                        event.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            }
+            
+            // Initialize real-time validation
+            setupRealTimeValidation();
+            
+            // Clear notification when user starts typing in any field
+            const allInputs = [firstNameInput, lastNameInput, emailInput, usernameInput, password1Input, password2Input];
+            allInputs.forEach(input => {
+                if (input) {
+                    input.addEventListener('focus', function() {
+                        if (activeNotification && activeNotification.parentNode) {
+                            // Don't auto-clear, just keep but user can close manually
+                        }
+                    });
+                }
+            });
+            
+        })();
+    </script>
+</body>
+</html>

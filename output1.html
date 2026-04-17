@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Guardian • Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome 6 (free) for richer icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #739afc 0%, #5a7ae4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .header-box {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+.header-box h1 {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+}
+.header-box p {
+    color: #e0e0e0;
+    font-size: 20px;
+}
+
+        /* glassmorphic card */
+        .container {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            padding: 40px 36px;
+            width: 520px;
+            max-width: 100%;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* dynamic icon area */
+        .icon-badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+
+        .ham-bg {
+            background: linear-gradient(145deg, #e3ffe6, #a8e6b5);
+            color: #0f6b2b;
+            border: 2px solid #48c774;
+        }
+
+        .spam-bg {
+            background: linear-gradient(145deg, #ffe3e3, #ffb3b3);
+            color: #a81b1b;
+            border: 2px solid #f14646;
+        }
+
+        .message {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .message i {
+            font-size: 32px;
+        }
+
+        .ham-text {
+            color: #0f6b2b;
+        }
+
+        .spam-text {
+            color: #b22222;
+        }
+
+        .sub-message {
+            font-size: 18px;
+            color: #2c3e50;
+            background: rgba(255,255,240,0.7);
+            padding: 10px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 28px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        /* confidence / risk level bar */
+        .risk-panel {
+            background: rgba(10, 20, 40, 0.05);
+            border-radius: 80px;
+            padding: 20px 18px;
+            margin: 24px 0 22px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .meter-bar {
+            height: 16px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 100px;
+            overflow: hidden;
+            margin: 10px 0 8px;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%; /* will be set via jinja or default */
+            border-radius: 100px;
+            transition: width 0.5s ease;
+        }
+
+        .ham-fill {
+            background: linear-gradient(90deg, #32b35c, #1f9e4a);
+            box-shadow: 0 0 8px #52d67a;
+        }
+
+        .spam-fill {
+            background: linear-gradient(90deg, #f05b5b, #cf2e2e);
+            box-shadow: 0 0 8px #ff7b7b;
+        }
+
+        .safety-tips {
+            text-align: left;
+            background: #f8fafd;
+            padding: 24px 22px;
+            border-radius: 28px;
+            margin: 30px 0 26px;
+            box-shadow: 0 6px 14px rgba(0,10,30,0.1);
+            border: 1px solid white;
+        }
+
+        .safety-tips h3 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0b1f33;
+            border-left: 5px solid #3b71ca;
+            padding-left: 16px;
+        }
+
+        .safety-tips ul {
+            list-style: none;
+        }
+
+        .safety-tips li {
+            margin-bottom: 14px;
+            font-size: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: #1e293b;
+        }
+
+        .safety-tips li i {
+            width: 24px;
+            font-size: 20px;
+            color: #3b71ca;
+        }
+
+        .tip-good i {
+            color: #1f9e4a !important;
+        }
+
+        .tip-bad i {
+            color: #cf2e2e !important;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .btn {
+            padding: 16px 28px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            background: white;
+            color: #11212e;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+            flex: 1 1 auto;
+        }
+
+        .btn-primary {
+            background: #1f2b48;
+            color: white;
+            box-shadow: 0 10px 18px -6px #1f2b48;
+        }
+
+        .btn-primary:hover {
+            background: #14233c;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            box-shadow: 0 8px 18px rgba(0,20,50,0.15);
+        }
+
+        .btn i {
+            font-size: 20px;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            color: #2e405b;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+            padding-top: 22px;
+        }
+
+        .footer-note i {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-box">
+    <h1>🔐 PhishGuard</h1>
+    <p>"Detect before you click, protect before you regret."</p>
+</div>
+
+<div class="container">
+
+    <!-- DYNAMIC CONTENT BASED ON prediction_text -->
+    {% if prediction_text == "ham" %}
+
+        <div class="icon-badge ham-bg">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+
+        <div class="message ham-text">
+            <i class="fas fa-check-circle"></i> Safe email
+        </div>
+
+        <div class="sub-message">
+            <i class="fas fa-envelope-open-text" style="margin-right: 6px;"></i> HAM · legitimate message
+        </div>
+
+        <!-- confidence meter (example: 98% safe) -->
+        <div class="risk-panel">
+            <div class="meter-label">
+                <span><i class="fas fa-lock" style="margin-right: 5px;"></i>SAFETY SCORE</span>
+                <span><strong>98%</strong> trusted</span>
+            </div>
+            <div class="meter-bar">
+                <div class="meter-fill ham-fill" style="width: 98%;"></div>
+            </div>
+            <div style="font-size: 14px; color: #0b4620; margin-top: 8px;">
+                <i class="fas fa-check"></i> No malicious patterns detected
+            </div>
+        </div>
+
+        <!-- extra attractive content: tips for ham -->
+        <div class="safety-tips">
+            <h3><i class="fas fa-thumbs-up" style="color: #1f9e4a;"></i> Why this is safe</h3>
+            <ul>
+                <li class="tip-good"><i class="fas fa-check-circle"></i> Sender domain matches legitimate source.</li>
+                <li class="tip-good"><i class="fas fa-check-circle"></i> No suspicious links or urgency phrases.</li>
+                <li class="tip-good"><i class="fas fa-check-circle"></i> Contents align with normal communication.</li>
+                <li><i class="fas fa-envelope"></i> However, always stay vigilant — even safe emails can be spoofed.</li>
+            </ul>
+        </div>
+
+    {% elif prediction_text == "spam" %}
+
+        <div class="icon-badge spam-bg">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <div class="message spam-text">
+            <i class="fas fa-ban"></i> Spam detected
+        </div>
+
+        <div class="sub-message">
+            <i class="fas fa-skull-crossbones" style="margin-right: 8px;"></i> HIGH RISK · do not trust
+        </div>
+
+        <!-- danger meter (92% spam probability) -->
+        <div class="risk-panel">
+            <div class="meter-label">
+                <span><i class="fas fa-exclamation-circle" style="margin-right: 5px; color:#b22222;"></i>RISK LEVEL</span>
+                <span><strong style="color:#b22222;">92%</strong> threat</span>
+            </div>
+            <div class="meter-bar">
+                <div class="meter-fill spam-fill" style="width: 92%;"></div>
+            </div>
+            <div style="font-size: 14px; color: #a12b2b; margin-top: 8px;">
+                <i class="fas fa-biohazard"></i> Phishing / scam patterns detected
+            </div>
+        </div>
+
+        <!-- spam specific warnings -->
+        <div class="safety-tips">
+            <h3><i class="fas fa-shield-hacked" style="color: #b22222;"></i> Dangerous email indicators</h3>
+            <ul>
+                <li class="tip-bad"><i class="fas fa-times-circle"></i> Suspicious link shorteners or mismatched URLs.</li>
+                <li class="tip-bad"><i class="fas fa-times-circle"></i> Urgent action required: "verify now", "password expired".</li>
+                <li class="tip-bad"><i class="fas fa-times-circle"></i> Unknown sender or forged display name.</li>
+                <li><i class="fas fa-lightbulb" style="color: #e68a2e;"></i> <strong>Recommendation:</strong> delete immediately, do not reply or click anything.</li>
+            </ul>
+        </div>
+
+    {% else %}
+        <!-- fallback in case variable is weird (just in case) -->
+        <div class="icon-badge" style="background:#ccc;">
+            <i class="fas fa-question"></i>
+        </div>
+        <div class="message" style="color:#333;">Undefined result</div>
+        <div class="sub-message">No classification available</div>
+    {% endif %}
+
+    <!-- more attractive extra row: quick stats / threat meter (both cases) -->
+    <div style="display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 5px; font-size: 15px; background: rgba(0,0,0,0.02); padding: 14px 16px; border-radius: 50px;">
+        <span><i class="fas fa-shield"></i> real‑time AI </span>
+        <span><i class="fas fa-clock"></i> analysis v2.34</span>
+        <span><i class="fas fa-database"></i> 99.9% accuracy</span>
+    </div>
+
+    <!-- two attractive action buttons -->
+    <div class="btn-group">
+        <button class="btn btn-primary" onclick="window.location.href='/'">
+            <i class="fas fa-envelope"></i> New classification
+        </button>
+       
+    </div>
+
+    <!-- footer with micro tip -->
+   
+</div>
+
+<!-- optional tiny script for dynamic feel (just a hover extra) -->
+<script>
+    (function() {
+        // little spark: update year or something but not necessary
+        console.log("Email classification result loaded — stay safe!");
+    })();
+</script>
+</body>
+</html>

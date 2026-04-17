@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Threat Classification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url('https://source.unsplash.com/1600x900/?cybersecurity,technology');
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: 'Arial', sans-serif;
+            color: white;
+        }
+        /* ✅ PhishGuard Header */
+        .header-box {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        .header-box h1 {
+            color: white;
+            font-weight: bold;
+            font-size: 32px;
+        }
+        .header-box p {
+            color: #e0e0e0;
+            font-size: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            color: black;
+        }
+        h2 {
+            font-weight: bold;
+            text-align: center;
+        }
+        .alert {
+            font-size: 18px;
+            text-align: center;
+        }
+        .btn-secure {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ PhishGuard Header -->
+    <div class="header-box">
+        <h1>🔐 PhishGuard</h1>
+        <p>"Detect before you click, protect before you regret."</p>
+    </div>
+
+    <div class="container">
+        {% if prediction_text == "benign" %}
+            <h2 class="text-success">✅ Benign Website</h2>
+            <div class="alert alert-success">This website is safe and does not contain any malicious content.</div>
+            <p><strong>Description:</strong> The site is trustworthy, properly secured, and free from threats.</p>
+            <p><strong>Prevention:</strong> Use strong passwords, enable HTTPS, and perform regular security audits.</p>
+            <p><strong>Precaution:</strong> Always verify the authenticity of sites before sharing sensitive information.</p>
+            <a href="https://en.wikipedia.org/wiki/Wikipedia:SAFE" class="btn btn-success btn-secure">
+                Know More
+            </a>
+            
+        
+        {% elif prediction_text == "defacement" %}
+            <h2 class="text-danger">🚨 Defacement Attack</h2>
+            <div class="alert alert-danger">This website has been altered by attackers and may display unauthorized content.</div>
+            <p><strong>Description:</strong> Defacement attacks involve unauthorized modifications to a website, often for propaganda or vandalism.</p>
+            <p><strong>Prevention:</strong> Implement strong security measures, enable two-factor authentication, and monitor site changes.</p>
+            <p><strong>Precaution:</strong> Frequently check website content and logs for any anomalies.</p>
+            <a href="https://en.wikipedia.org/wiki/Website_defacement" class="btn btn-danger btn-secure">
+                Report a Defaced Website
+            </a>
+            
+        {% elif prediction_text == "malware" %}
+            <h2 class="text-warning">⚠️ Malware Infection</h2>
+            <div class="alert alert-warning">This website is infected with malware and may pose a security risk.</div>
+            <p><strong>Description:</strong> Malware-infected sites can distribute harmful software, steal user data, and disrupt services.</p>
+            <p><strong>Prevention:</strong> Regularly scan for malware, keep your CMS updated, and use firewalls.</p>
+            <p><strong>Precaution:</strong> Avoid downloading files from this site and ensure your antivirus protection is active.</p>
+            <a href="https://en.wikipedia.org/wiki/Malware" class="btn btn-warning btn-secure">
+                Report a Defaced Website
+            </a>
+            
+        
+        {% elif prediction_text == "phishing" %}
+            <h2 class="text-primary">🎣 Phishing Website</h2>
+            <div class="alert alert-info">This website attempts to steal personal information through deceptive means.</div>
+            <p><strong>Description:</strong> Phishing sites mimic legitimate sites to trick users into providing sensitive data.</p>
+            <p><strong>Prevention:</strong> Use browser security tools, educate users, and implement anti-phishing software.</p>
+            <p><strong>Precaution:</strong> Verify the URL before entering credentials and enable two-factor authentication.</p>
+            <a href="https://en.wikipedia.org/wiki/Phishing" class="btn btn-primary btn-secure">
+                Know More
+            </a>
+        
+        {% else %}
+            <h2 class="text-secondary">❓ Unknown Classification</h2>
+            <div class="alert alert-secondary">The classification of this website is uncertain. Proceed with caution.</div>
+            <p><strong>Description:</strong> The system could not determine the site's nature. It may require further analysis.</p>
+            <p><strong>Prevention:</strong> Avoid interacting with unfamiliar sites unless verified.</p>
+            <p><strong>Precaution:</strong> Use security extensions and trusted web safety tools to assess potential risks.</p>
+            <button class="btn btn-dark btn-secure">Check for Potential Threats</button>
+        {% endif %}
+        
+        
+    </div>
+</body>
+</html>

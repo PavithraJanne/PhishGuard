@@ -1,0 +1,189 @@
+{% block title %}  {% endblock title %}
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Login</title>
+    <style>
+        body {
+           background: url(https://www.splunk.com/content/dam/splunk-blogs/images/ja_jp/2023/09/deep-learning-in-security-text-based-phishing-email-detection-with-bert-model/image1-hero.jpg)no-repeat;
+           
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            font-family: 'Open Sans', Arial, sans-serif;
+        }
+        .header-box {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.header-box h1 {
+    color: wheat;
+    font-size: 32px;
+    font-weight: bold;
+}
+.header-box p {
+    color: blueviolet;
+    font-size: 20px;
+}
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 400px;
+            width: 100%;
+            margin: 120px auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-container h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Alerts */
+        .alert {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert .close {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.75rem;
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            color: #721c24;
+            cursor: pointer;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+            padding: 0.8rem 1.4rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 12px rgba(0, 91, 187, 0.3);
+        }
+
+        /* Submit Button */
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 0.8rem 1.6rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 425px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+            box-shadow: 0 6px 12px rgba(33, 136, 56, 0.3);
+        }
+
+    </style>
+  </head>
+
+  <body>
+    <div class="header-box">
+    <h1>🔐 PhishGuard</h1>
+    <p>"Detect before you click, protect before you regret."</p>
+</div>
+    <section>
+      <div class="login-container">
+        <center> <h2 style="color: rgb(143, 78, 143);">LOGIN</h2> </center>
+        {% if form.errors %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <strong>{{ error }}</strong>
+                    {% endfor %}
+                {% endfor %}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        {% endif %}
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="small mb-1" for="inputUsername" style="color: rgb(143, 78, 143);">Username</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+    <label class="small mb-1" for="inputPassword" style="color: rgb(143, 78, 143);">Password</label>
+    {{ form.password }}
+</div>
+
+<p style="text-align: right;">
+    <a href="{% url 'password_reset' %}" style="color: rgb(143, 78, 143);">
+        Forgot Password?
+    </a>
+</p>
+          <button type="submit" style="background-color: rgb(143, 78, 143);">LOGIN</button>
+
+        </form><BR><BR>
+           <center> <p>If You Don't have an account? <a href="{% url 'users-register' %}">Register here</a></p> </center> 
+      </div>
+    </section>
+  </body>
+</html>

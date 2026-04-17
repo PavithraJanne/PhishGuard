@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Navbar & Stylish Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* Body styling */
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            padding-top: 120px; /* increased for header space */
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            padding: 10px 20px;
+        }
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+        .nav-link {
+            color: white !important;
+            font-size: 16px;
+            transition: 0.3s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #f8f9fa !important;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        .active-link {
+            font-weight: bold;
+        }
+
+        /* PhishGuard Header */
+        .header-box {
+            text-align: center;
+            margin-top: -40px;
+            margin-bottom: 20px;
+        }
+        .header-box h1 {
+            color: white;
+            font-weight: bold;
+            font-size: 32px;
+        }
+        .header-box p {
+            color: #e0e0e0;
+            font-size: 20px;
+        }
+
+        /* Form styling */
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 450px;
+            text-align: center;
+            margin: auto;
+            margin-top: 50px;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #2a5298;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease-in-out;
+        }
+        input[type="text"]:focus {
+            border-color: #1e3c72;
+            box-shadow: 0px 0px 5px rgba(30, 60, 114, 0.5);
+        }
+        .submit-btn {
+            background: #2a5298;
+            color: #ffffff;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">PHISHING URL </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'Deploy1' %}">Text Model</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'database' %}">database</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ✅ PhishGuard Header -->
+    <div class="header-box">
+        <h1>🔐 PhishGuard</h1>
+        <p>"Detect before you click, protect before you regret."</p>
+    </div>
+
+    <!-- Form -->
+    <center>
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                <h2 style="color: #2a5298; font-weight: bold;">Submit Your URL</h2>
+                <input type="text" name="message" placeholder="Enter URL" required><br><br>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </center>
+
+</body>
+</html>

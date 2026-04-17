@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        <!-- SEO Meta Tags -->
+        <meta name="description" content="Pavo is a mobile app Tailwind CSS HTML template created to help you present benefits, features and information about mobile apps in order to convince visitors to download them" />
+        <meta name="author" content="Your name" />
+
+        <!-- OG Meta Tags to improve the way the post looks when you share the page on Facebook, Twitter, LinkedIn -->
+        <meta property="og:site_name" content="" /> <!-- website name -->
+        <meta property="og:site" content="" /> <!-- website link -->
+        <meta property="og:title" content="" /> <!-- title shown in the actual shared post -->
+        <meta property="og:description" content="" /> <!-- description shown in the actual shared post -->
+        <meta property="og:image" content="" /> <!-- image link, make sure it's jpg -->
+        <meta property="og:url" content="" /> <!-- where do you want your post to link to -->
+        <meta name="twitter:card" content="summary_large_image" /> <!-- to have large image post format in Twitter -->
+
+        <!-- Webpage Title -->
+        <title>Phishing URL And Text Classification</title>
+
+        <!-- Styles -->
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+        <link href="{%static 'css/fontawesome-all.css' %}" rel="stylesheet" />
+        <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+        <link href="{%static 'css/swiper.css' %}" rel="stylesheet" />
+        <link href="{%static 'css/magnific-popup.css' %}" rel="stylesheet" />
+        <link href="{%static 'css/styles.css' %}" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+        <!-- Favicon  -->
+        <link rel="icon" href="{%static 'images/favicon.png' %}" />
+    </head>
+    <body data-spy="scroll" data-target=".fixed-top">
+
+        <!-- Navigation -->
+        <nav class="navbar fixed-top">
+            <div class="container sm:px-4 lg:px-8 flex flex-wrap items-center justify-between lg:flex-nowrap">
+                
+                <!-- Text Logo - Use this if you don't have a graphic logo -->
+                <!-- <a class="text-gray-800 font-semibold text-3xl leading-4 no-underline page-scroll" href="index.html">Pavo</a> -->
+
+                <!-- Image Logo -->
+                <a class="inline-block mr-4 py-0.5 text-xl whitespace-nowrap hover:no-underline focus:no-underline" href="index.html" style="color: darkgoldenrod;">
+                    <img src="" alt="" class="h-8" />Welcome to {{ user.username.title|default:'Guest' }}
+                </a>
+
+                <button class="background-transparent rounded text-xl leading-none hover:no-underline focus:no-underline lg:hidden lg:text-gray-400" type="button" data-toggle="offcanvas">
+                    <span class="navbar-toggler-icon inline-block w-8 h-8 align-middle"></span>
+                </button>
+
+                <div class="navbar-collapse offcanvas-collapse lg:flex lg:flex-grow lg:items-center" id="navbarsExampleDefault">
+                    {% if user.is_authenticated %}
+                    <ul class="pl-0 mt-3 mb-2 ml-auto flex flex-col list-none lg:mt-0 lg:mb-0 lg:flex-row">
+                        <li>
+                            <a class="nav-link page-scroll active" href="/">Home <span class="sr-only">(current)</span></a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="{% url 'users-profile' %}">Profile</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="{% url 'report' %}">News_Report</a>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="{% url 'report1' %}">Categroy_report</a>
+                        </li>
+                        <li class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Database</a>
+                            <div class="dropdown-menu" aria-labelledby="dropdown01">
+                                <a class="dropdown-item page-scroll" href="{% url 'database' %}">URL_Databse</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item page-scroll" href="{% url 'database1' %}">Text_Database</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item page-scroll" href="{% url 'profile_list' %}">Proile_Database</a>
+                            </div>
+                        </li>
+                        <li>
+                            <a class="nav-link page-scroll" href="{% url 'logout_view' %}">logout</a>
+                        </li>
+                    </ul>
+                    {% endif %}
+                    
+                </div> <!-- end of navbar-collapse -->
+            </div> <!-- end of container -->
+        </nav> <!-- end of navbar -->
+        <!-- end of navigation -->
+
+        <!-- Header -->
+         {% if user.is_authenticated %}
+        <header id="header" class="header py-28 text-center md:pt-36 lg:text-left xl:pt-44 xl:pb-32" >
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
+                <div class="mb-16 lg:mt-32 xl:mt-40 xl:mr-12">                    
+                    <p class="p-large mb-8" style="color: black;">Smart Phishing Detection System</p>
+                    <h1 class="h1-large mb-5">PhishGuard:IoT Integrated NLP for Predictive Phishing URL Detection</h1>
+                    <a class="btn-solid-lg" href="{% url 'Deploy' %}"><i class="fas fa-newspaper"></i> URL Model</a>
+                    <a class="btn-solid-lg secondary" href="{% url 'Deploy1' %}"><i class="fas fa-list-alt"></i> TEXT MODEL</a>
+                    
+                </div>
+                <div class="xl:text-right">
+                    <img class="inline" src="/App/static/images/phising.png" alt="alternative" style="height: 650px;">
+                </div>
+            </div> <!-- end of container -->
+        </header>
+        {% else %}
+        <header id="header" class="header py-28 text-center md:pt-36 lg:text-left xl:pt-44 xl:pb-32" >
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-2 lg:gap-x-8">
+                <div class="mb-16 lg:mt-32 xl:mt-40 xl:mr-12">
+                    <h1 class="h1-large mb-5">Welcome to  PhishGuard </h1>
+                    <p>securing every click with intelligent protection.</p>
+                    <p class="p-large mb-8">As A new User Kindly Register here!If you are already registered Kindly Login here!</p>
+                    <a class="btn-solid-lg" href="{% url 'users-register' %}"><i class="fas fa-user-plus"></i> Register</a>
+                    <a class="btn-solid-lg secondary" href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    
+                </div>
+                <div class="xl:text-right">
+                    <img class="inline" src="https://factcheckhub.com/wp-content/uploads/2023/08/Phishing-account-Customizable-Isometric-Illustrations-_-Amico-Style.png" alt="alternative" style="height: 650px;">
+                </div>
+            </div> <!-- end of container -->
+        </header>
+        {% endif %}
+         <!-- end of header -->
+        <!-- end of header -->
+
+
+        <!-- Introduction -->
+        {% if user.is_authenticated %}
+        <center><h1>About Us</h1></center>
+        <div id="details" class="pt-12 pb-16 lg:pt-16"></div>
+       
+
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-12 lg:gap-x-12">
+                <div class="lg:col-span-5">
+                    <div class="mb-16 lg:mb-0 xl:mt-16">
+                        <h2 class="mb-6">                                           
+                            PhishGuard:IoT Integrated NLP for Predictive Phishing URL Detection</h2>
+                        <p class="mb-4"> In today’s digital age, phishing attacks remain one of the most common and dangerous threats to online security. Our platform uses advanced Natural Language Processing (NLP) and machine learning algorithms to detect phishing URLs and phishing text content with high accuracy. Whether you’re browsing websites or reading emails, our system can analyze content in real-time, helping you identify malicious threats before they compromise your security. </p>
+                        
+                    </div>
+                </div> <!-- end of col -->
+                <div class="lg:col-span-7">
+                    <div class="xl:ml-14">
+                        <img class="inline" src="https://20473267.fs1.hubspotusercontent-na1.net/hubfs/20473267/01-What-Is-Phishing.jpg" alt="alternative"  style="height: 450PX;width: 450PX ;">
+                    </div>
+                </div> <!-- end of col -->
+            </div> <!-- end of container -->
+        </div>
+        <!-- end of introduction -->
+
+
+        <!-- Features -->
+        <!-- <div id="features" class="cards-1">
+            <div class="container px-4 sm:px-8 xl:px-4">
+
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="{%static 'images/features-icon-1.svg' %}" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Platform Integration</h5>
+                        <p class="mb-4">You sales force can use the app on any smartphone platform without compatibility issues</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="images/features-icon-2.svg" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Easy On Resources</h5>
+                        <p class="mb-4">Works smoothly even on older generation hardware due to our optimization efforts</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="images/features-icon-3.svg" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Great Performance</h5>
+                        <p class="mb-4">Optimized code and innovative technology insure no delays and ultra-fast responsiveness</p>
+                    </div>
+                </div>
+            
+             
+                <div class="card">
+                    <div class="card-image">
+                        <img src="images/features-icon-4.svg" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Multiple Languages</h5>
+                        <p class="mb-4">Choose from one of the 40 languages that come pre-installed and start selling smarter</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="images/features-icon-5.svg" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Free Updates</h5>
+                        <p class="mb-4">Don't worry about future costs, pay once and receive all future updates at no extra cost</p>
+                    </div>
+                </div>
+              
+                <div class="card">
+                    <div class="card-image">
+                        <img src="images/features-icon-6.svg" alt="alternative" />
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Community Support</h5>
+                        <p class="mb-4">Register the app and get acces to knowledge and ideas from the Pavo online community</p>
+                    </div>
+                </div>
+
+            </div> 
+        </div> 
+       -->
+       <div id="features" class="cards-1">
+        <div class="container px-4 sm:px-8 xl:px-4">
+    
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-1.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Accurate Classification</h5>
+                    <p class="mb-4">Our system uses Recurrent Neural Networks (RNN) to achieve high accuracy in distinguishing between Phising URL  and  Phising Text classification real text, ensuring reliable outcomes.</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-2.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Adaptable Across Industries</h5>
+                    <p class="mb-4">From social media to e-commerce platforms, our Phishing URL  and  Phishing Text classification  technology can be utilized across various industries for enhanced fraud detection.</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-6.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Continuous Learning</h5>
+                    <p class="mb-4">RNN models are designed to improve over time as they learn from new data, increasing accuracy with more use cases, and reducing Phishing URL  and  Phishing Text classification.</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-4.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Efficient & Fast</h5>
+                    <p class="mb-4">RNN's sequence-based processing ensures fast and efficient classification, capable of handling large datasets without compromising performance.</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+            <!-- Card 5 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-5.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Multi-Platform Integration</h5>
+                    <p class="mb-4">Our system is optimized for use on different platforms such as mobile apps, desktop applications, and cloud-based systems, providing seamless integration for users.</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+            <!-- Card 6 -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="{%static 'images/features-icon-3.svg' %}" alt="alternative" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">High Accuracy Levels</h5>
+                    <p class="mb-4">With an accuracy level of over 96%, our RNN model delivers top-tier performance in real-world scenarios for Phishing URL  and  Phishing Text classification</p>
+                </div>
+            </div>
+            <!-- end of card -->
+    
+        </div> <!-- end of container -->
+    </div>
+    
+
+
+        <!-- Details 1 -->
+        
+        <!-- end of details 1 -->
+
+
+        <!-- Details 2 -->
+        <div class="py-24">
+            <div class="container px-4 sm:px-8 lg:grid lg:grid-cols-12 lg:gap-x-12">
+                <div class="lg:col-span-7">
+                    <div class="mb-12 lg:mb-0 xl:mr-14">
+                        <img class="inline" src="data:image/jpeg;base64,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" alt="Phishing URL & Text Classification" style="width: 850px; height: 650px;">
+                    </div>
+                </div> <!-- end of col -->
+                
+                <div class="lg:col-span-5">
+                    <div class="xl:mt-12">
+                        <h2 class="mb-6">Why Detect Phishing URLs and Fake Texts?</h2>
+                        <ul class="list mb-7 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div>Protect users from malicious websites designed to steal sensitive information.</div>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div>Enhance cybersecurity by detecting phishing attempts in emails and messages.</div>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div>Ensure online safety by filtering deceptive and fraudulent content.</div>
+                            </li>
+                        </ul>
+        
+                        <h3 class="mb-6">Classification Categories</h3>
+                        <ul class="list mb-7 space-y-2">
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div><b>Legitimate URL:</b> Safe and verified websites with secure connections.</div>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div><b>Phishing URL:</b> Malicious links designed to steal user data and credentials.</div>
+                            </li>
+                            <li class="flex">
+                                <i class="fas fa-chevron-right"></i>
+                                <div><b>Suspicious Text:</b> Messages containing deceptive or misleading information.</div>
+                            </li>
+                        </ul>
+        
+                        <a class="btn-outline-reg" href="https://en.wikipedia.org/wiki/Phishing">Learn More</a>
+                    </div>
+                </div> <!-- end of col -->
+            </div> <!-- end of container -->
+        </div>
+        
+        
+    
+
+
+  
+        {% endif %}
+       
+
+        <!-- Scripts -->
+        <script src="{% static 'js/jquery.min.js' %}"></script> <!-- jQuery for JavaScript plugins -->
+        <script src="{% static 'js/jquery.easing.min.js' %}"></script> <!-- jQuery Easing for smooth scrolling between anchors -->
+        <script src="{% static 'js/swiper.min.js' %}"></script> <!-- Swiper for image and text sliders -->
+        <script src="{% static 'js/jquery.magnific-popup.js' %}"></script> <!-- Magnific Popup for lightboxes -->
+        <script src="{% static 'js/scripts.js' %}"></script> <!-- Custom scripts -->
+    </body>
+</html>
